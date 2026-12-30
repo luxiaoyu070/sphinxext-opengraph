@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import conftest
@@ -144,7 +145,7 @@ def test_social_cards_dollar_signs(app: Sphinx):
     pytest.importorskip('matplotlib')
     app.build(force_all=True)
     assert app.statuscode == 0
-    images = list((app.outdir / '_images/social_previews').glob('*.png'))
+    images = list((Path(app.outdir) / '_images/social_previews').glob('*.png'))
     assert len(images) == 1
 
 
